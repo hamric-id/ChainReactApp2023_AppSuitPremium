@@ -15,15 +15,6 @@
 # -no_remove_logging
 
 # 3. Baseline library / Android component exclusions
--keep class android.** { *; }
--keep class androidx.** { *; }
--keep class kotlin.** { *; }
--keep class kotlinx.** { *; }
--keep class com.google.** { *; }
--keep class okhttp3.** { *; }
--keep class okio.** { *; }
--keep class retrofit2.** { *; }
--keep class com.facebook.** { *; }
 -keep class * extends android.app.Activity
 -keep class * extends android.app.Application
 -keep class * extends android.app.Service
@@ -31,3 +22,9 @@
 -keep class * extends android.content.ContentProvider
 -keep class * extends androidx.lifecycle.ViewModel
 -keepclasseswithmembernames class * { native <methods>; }
+
+# 4. AppSuit loader exclusions
+-keepreflect class a.AppSuitDexLoader { *; }
+-keepreflect class a.AppSuitDexLoader$* { *; }
+-keepstrings class a.AppSuitDexLoader { *; }
+-keepstrings class a.AppSuitDexLoader$* { *; }

@@ -12,6 +12,7 @@ appsuit/suggested_rules*
 appsuit/merged_rules*
 **/dump_config
 dump_config*
+android/dump.zip
 
 # Android build output
 android/build/

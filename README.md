@@ -1,16 +1,19 @@
-# ChainReactApp2023 with Stealien AppSuit v26.3.0 Integration on Android Build
+# ChainReactApp2023 with AppSuit v26.3.0 Integration on Android
 
 > [!NOTE]
 > This repository is cloned from [infinitered/ChainReactApp2023](https://github.com/infinitered/ChainReactApp2023) and configured  using **AppSuit Android Studio Plugin v26.3.0**
 
+> [!IMPORTANT]
+> **Expected Behavior (Test Build):** Installing and launching the app from the generated `app-release.aab` will display the splash screen and then crash. This is expected because the `com.google.gms.google-services` and `com.google.firebase.crashlytics` plugins are intentionally commented out in `android/app/build.gradle`, preventing Firebase from initializing at startup. A more detailed explanation of why I am doing this is provided below.
+
 ## What Was Changed for This Validation Build
 
 * **Temporary `applicationId` Alignment**
-  * `applicationId` is temporarily set to `com.example.myapplication` (while keeping `namespace 'com.chainreactapp'`) to match Project Test requirement.
+  * `applicationId` is temporarily set to `com.example.myapplication` to match Project Test requirement from HR.
 * **Temporary Firebase Plugin Disable**
-  * android plugin `com.google.gms.google-services` and `com.google.firebase.crashlytics` are commented out in `android/app/build.gradle` because `google-services.json` is bound to applicationId in the original owner's Firebase Console, which cannot be modified for this validation run, so I need commented out for this Project Test requirement.
+  * android plugin `com.google.gms.google-services` and `com.google.firebase.crashlytics` are commented out in `android/app/build.gradle` because it need `google-services.json` that is bound to applicationId in the original ChainReactApp2023 owner's Firebase Console, which I do not have access for that, so I need commented out for this Project Test requirement.
 * **Git Hygiene (`.gitignore`)**
-  * Generated AppSuit outputs (`dump.zip`, `appsuit/suggested_rules.pro`, `appsuit/l8_report_*`, `appsuit/auto_native_config_*`, `dump_config`) and sensitive/local files are excluded from Git.
+  * Generated AppSuit outputs (`Android/dump.zip`, `appsuit/suggested_rules.pro`, `appsuit/l8_report_*`, `appsuit/auto_native_config_*`, `dump_config`) and sensitive/local files are excluded from Git.
 
 ---
 
@@ -96,7 +99,7 @@ Expected output includes:
 
 ## Validation Reference
 
-* **AppSuit Cloud Build Process ID:** `17b5c5f7-3bc1-41bf-9f63-7edb8f6d7605`
+* **AppSuit Cloud Build Process ID:** `72dca434-3e15-4a2e-8366-1c1c1327f328`
 * **Cloud Native Module:** `v26.2.3_release(073a07a6)` / Plugin `26.3.0`
 
 ## Reverting to the Original App Setup

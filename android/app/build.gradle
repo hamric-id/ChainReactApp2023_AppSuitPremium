@@ -124,7 +124,7 @@ android {
 
     namespace 'com.chainreactapp'
     defaultConfig {
-        applicationId 'com.chainreactapp'
+        applicationId 'com.example.myapplication' 
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 9
@@ -245,8 +245,14 @@ dependencies {
 apply from: new File(["node", "--print", "require.resolve('@react-native-community/cli-platform-android/package.json')"].execute(null, rootDir).text.trim(), "../native_modules.gradle");
 applyNativeModulesAppBuildGradle(project)
 
-apply plugin: 'com.google.gms.google-services'
-apply plugin: 'com.google.firebase.crashlytics'
+// apply plugin: 'com.google.gms.google-services' 
+// apply plugin: 'com.google.firebase.crashlytics'
+//disable temporary all plugin that need google-services.json, because this repo purpose is for project test-recruitment STEALIEN
+//recruiter say "applicationId in the level app/build.gradle should be configured as com.example.myapplication to validate the build." 
+//but applicationId is tied to google-services.json that configured on Firebase console and this project originally cloned from https://github.com/infinitered/ChainReactApp2023
+//i cant change applicationId on google-services.json & firebase console for this project because i dont own it, so i must disable firebase plugin just for Project Test-recruitment STEALIEN purpose
+
+
 
 apply plugin: 'appsuit'
 
@@ -256,7 +262,7 @@ appsuit {
         id project.findProperty('APPSUIT_ID') ?: System.getenv('APPSUIT_ID') ?: ''
         pw project.findProperty('APPSUIT_PW') ?: System.getenv('APPSUIT_PW') ?: ''
         options = ['check_rooting', 'check_magisk', 'check_emulator', 'check_integrity']
-        enableServerBuild false
+        enableServerBuild true
         processLibrary false
         rulePath '../../appsuit/rule.pro'
         dumpPath '../../appsuit/dump.txt'

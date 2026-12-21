@@ -2,6 +2,16 @@
 #
 .DS_Store
 
+#AppSuit Premium
+#
+appsuit/*.jar
+appsuit/dump*.txt
+appsuit/suggested_rules.pro
+appsuit/merged_rules.pro
+*.jks
+*.keystore
+*.pem
+
 # Xcode
 #
 build/

@@ -1,22 +1,20 @@
-# Default options
+# 1. Default AppSuit options
 -use_api_desugar
 -use_d8
 -sync_lib_proguard_rules
-
-# Obfuscation 
 -obfuscate_with_proguard
 -dumpprofile proguard
 -enable_r8_optimization
 -sync_keep_to_r8
 -reflect_flow_target_all
-
-# Log / diagnostic options
 -logout_std
-# -no_remove_logging # Keep commented out for release builds
 -rule_suggest
 -rule_suggest_detail
 
-# Core library exclusions
+# 2. Keep -no_remove_logging out for release builds
+# -no_remove_logging
+
+# 3. Baseline library / Android component exclusions
 -keep class android.** { *; }
 -keep class androidx.** { *; }
 -keep class kotlin.** { *; }

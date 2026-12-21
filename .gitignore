@@ -6,11 +6,12 @@
 #
 appsuit/*.jar
 appsuit/dump*.txt
-appsuit/suggested_rules.pro
-appsuit/merged_rules.pro
-*.jks
-*.keystore
-*.pem
+appsuit/auto_native_config*
+appsuit/l8_report*
+appsuit/suggested_rules*
+appsuit/merged_rules*
+**/dump_config
+dump_config*
 
 # Android build output
 android/build/

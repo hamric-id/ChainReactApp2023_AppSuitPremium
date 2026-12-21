@@ -1,3 +1,12 @@
+buildscript {
+    repositories {
+        flatDir dirs: '../../appsuit'
+    }
+    dependencies {
+        classpath 'com.stealien.appsuit.gradle:AppSuit-AndroidStudio-26.3.0'
+    }
+}
+
 apply plugin: "com.android.application"
 apply plugin: "com.facebook.react"
 
@@ -115,7 +124,7 @@ android {
 
     namespace 'com.chainreactapp'
     defaultConfig {
-        applicationId 'com.example.myapplication'
+        applicationId 'com.chainreactapp'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 9
@@ -238,3 +247,26 @@ applyNativeModulesAppBuildGradle(project)
 
 apply plugin: 'com.google.gms.google-services'
 apply plugin: 'com.google.firebase.crashlytics'
+
+apply plugin: 'appsuit'
+
+appsuit {
+    serverOptions {
+        host = 'https://premium.appsuit.stealien.com/api/v1'
+        id project.findProperty('APPSUIT_ID') ?: System.getenv('APPSUIT_ID') ?: ''
+        pw project.findProperty('APPSUIT_PW') ?: System.getenv('APPSUIT_PW') ?: ''
+        options = ['check_rooting', 'check_magisk', 'check_emulator', 'check_integrity']
+        enableServerBuild false
+        processLibrary false
+        rulePath '../../appsuit/rule.pro'
+        dumpPath '../../appsuit/dump.txt'
+    }
+    buildTypes {
+        release {
+            enabled true
+        }
+        debug {
+            enabled false
+        }
+    }
+}

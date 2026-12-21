@@ -12,6 +12,14 @@ appsuit/merged_rules.pro
 *.keystore
 *.pem
 
+# Android build output
+android/build/
+android/app/build/
+android/.gradle/
+android/.idea/
+android/local.properties
+*.iml
+
 # Xcode
 #
 build/
@@ -92,7 +100,6 @@ npm-debug.*
 web-build/
 
 ios/
-android/
 
 # Configurations
 !env.js

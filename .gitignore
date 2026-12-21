@@ -2,6 +2,26 @@
 #
 .DS_Store
 
+#AppSuit Premium
+#
+appsuit/*.jar
+appsuit/dump*.txt
+appsuit/auto_native_config*
+appsuit/l8_report*
+appsuit/suggested_rules*
+appsuit/merged_rules*
+**/dump_config
+dump_config*
+android/dump.zip
+
+# Android build output
+android/build/
+android/app/build/
+android/.gradle/
+android/.idea/
+android/local.properties
+*.iml
+
 # Xcode
 #
 build/
@@ -82,7 +102,6 @@ npm-debug.*
 web-build/
 
 ios/
-android/
 
 # Configurations
 !env.js

@@ -1,6 +1,6 @@
 buildscript {
     repositories {
-        flatDir dirs: '../../appsuit'
+        flatDir dirs: "${rootDir}/../appsuit"
     }
     dependencies {
         classpath 'com.stealien.appsuit.gradle:AppSuit-AndroidStudio-26.3.0'
@@ -252,7 +252,7 @@ applyNativeModulesAppBuildGradle(project)
 //but applicationId is tied to google-services.json that configured on Firebase console and this project originally cloned from https://github.com/infinitered/ChainReactApp2023
 //i cant change applicationId on google-services.json & firebase console for this project because i dont own it, so i must disable firebase plugin just for Project Test-recruitment STEALIEN purpose
 
-
+def appsuitDir = new File(rootDir, "../appsuit").canonicalFile
 
 apply plugin: 'appsuit'
 
@@ -264,9 +264,11 @@ appsuit {
         options = ['check_rooting', 'check_magisk', 'check_emulator', 'check_integrity']
         enableServerBuild true
         processLibrary false
-        rulePath '../../appsuit/rule.pro'
-        dumpPath '../../appsuit/dump.txt'
     }
+
+    rulePath = new File(appsuitDir, 'rule.pro').absolutePath
+    dumpPath = new File(appsuitDir, 'dump.txt').absolutePath
+
     buildTypes {
         release {
             enabled true

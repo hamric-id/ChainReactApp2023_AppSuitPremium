@@ -13,6 +13,7 @@ appsuit/merged_rules*
 **/dump_config
 dump_config*
 android/dump.zip
+appsuit-bundle.log
 
 # Android build output
 android/build/
@@ -55,6 +56,7 @@ local.properties
 *.hprof
 *.keystore
 !debug.keystore
+android/app-release.apks
 
 # node.js
 #

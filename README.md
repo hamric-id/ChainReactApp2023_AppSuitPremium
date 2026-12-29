@@ -2,12 +2,11 @@
 
 > [!NOTE]
 > This repository is cloned from [infinitered/ChainReactApp2023](https://github.com/infinitered/ChainReactApp2023) and configured  using **AppSuit Android Studio Plugin v26.3.0**
+> To make HR easier to test, i also publish example .aab file output on [.aab files output examples on Releases](https://github.com/hamric-id/ChainReactApp2023_AppSuitPremium/releases)
 
 > [!IMPORTANT]
 > **Expected Behavior (Test Build):** Installing and launching the app from the generated `app-release.aab` will display the splash screen and then crash. This is expected because the `com.google.gms.google-services` and `com.google.firebase.crashlytics` plugins are intentionally commented out in `android/app/build.gradle`, preventing Firebase from initializing at startup. A more detailed explanation of why I am doing this is provided below.
 
-> [!RELEASES]
-> To make HR easier to test, i also publish example .aab file output on [.aab files output examples on Releases](https://github.com/hamric-id/ChainReactApp2023_AppSuitPremium/releases)
 
 ## What Was Changed for This Validation Build
 

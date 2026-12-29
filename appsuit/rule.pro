@@ -28,3 +28,60 @@
 -keepreflect class a.AppSuitDexLoader$* { *; }
 -keepstrings class a.AppSuitDexLoader { *; }
 -keepstrings class a.AppSuitDexLoader$* { *; }
+-keepreflect class **.Dagger* { *; }
+-keepreflect class **$** { public final invoke(...); }
+-keepreflect class **$** { @androidx.compose.runtime.Composable <methods>;}
+-keepreflect class **.** { @androidx.compose.runtime.Composable <methods>;}
+
+# 5. Required exclusions
+# Default libraries
+-keep class android.** { *; }
+-keep class androidx.** { *; }
+-keepbare class android.** { *; }
+-keepbare class androidx.** { *; }
+-keep class org.apache.** { *; }
+-keepstrings class org.apache.** { *; }
+-keep class kotlin.** { *; }
+-keep class kotlinx.** { *; }
+-keepstrings class kotlin.** { *; }
+-keepstrings class kotlinx.** { *; }
+-keep class com.google.** { *; }
+-keepreflect class com.google.** { *; }
+-keepstrings class com.google.** { *; }
+-keepflow class com.google.** { *; }
+-keep class javax.** { *; }
+-keep class okhttp3.** { *; }
+-keepreflect class okhttp3.** { *; }
+-keep class okio.** { *; }
+-keep class retrofit2.** { *; }
+-keep class io.reactivex.** { *; }
+-keep class dagger.** { *; }
+-keep class org.xmlpull.** { *; }
+-keep class butterknife.** { *; }
+-keep class jakarta.** { *; }
+-keep class com.facebook.** { *; }
+-keepreflect class com.facebook.** { *; }
+-keep class android.support.v4.app.** { *; }
+-keepbare class android.support.v4.app.** { *; }
+
+# Android components and framework conventions
+-keep public class * extends android.app.Activity
+-keep public class * extends android.app.Application
+-keep public class * extends android.app.Service
+-keep public class * extends android.content.BroadcastReceiver
+-keep public class * extends android.content.ContentProvider
+-keep public class * extends android.app.backup.BackupAgentHelper
+-keep public class * extends android.preference.Preference
+-keep public class * extends android.widget.TextView
+-keep class * extends androidx.lifecycle.ViewModel
+
+# Android Auto
+-keep public class * extends androidx.car.app.Screen { *; }
+-keep public class * extends androidx.car.app.Session { *; }
+-keepclassmembers class * { @android.webkit.JavascriptInterface <methods>;}
+-keepclassmembers class * extends android.support.v7.app.AppCompatActivity { public void *(android.view.View); }
+-keepclassmembers class * extends android.app.Activity { public void *(android.view.View); }
+-keepclassmembers enum * {
+    values(...);
+    valueOf(...);
+}

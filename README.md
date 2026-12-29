@@ -6,6 +6,9 @@
 > [!IMPORTANT]
 > **Expected Behavior (Test Build):** Installing and launching the app from the generated `app-release.aab` will display the splash screen and then crash. This is expected because the `com.google.gms.google-services` and `com.google.firebase.crashlytics` plugins are intentionally commented out in `android/app/build.gradle`, preventing Firebase from initializing at startup. A more detailed explanation of why I am doing this is provided below.
 
+> [!RELEASES]
+> To make HR easier to test, i also publish example .aab file output on [.aab files output examples on Releases](https://github.com/hamric-id/ChainReactApp2023_AppSuitPremium/releases)
+
 ## What Was Changed for This Validation Build
 
 * **Temporary `applicationId` Alignment**
@@ -43,11 +46,9 @@ Create an `appsuit/` directory at the **repo root** (if not already present) and
 ```text
 root/
 ├── appsuit/
-│   ├── AppSuit-AndroidStudio-26.3.0.jar   # Provided by Stealien, ensure the file name is like this
-│   └── rule.pro                           # AppSuit ProGuard/R8 rules
-├── android/
-└── package.json
-```
+    ├── AppSuit-AndroidStudio-26.3.0.jar   # Provided by Stealien, ensure the file name is like this
+    └── rule.pro                           # AppSuit ProGuard/R8 rules
+
 
 *(In `android/app/build.gradle`, `flatDir`, `rulePath`, and `dumpPath` all point to `../../appsuit`.)*
 
@@ -96,11 +97,6 @@ Expected output includes:
 * `base/assets/appsuit/mimi`
 
 ---
-
-## Validation Reference
-
-* **AppSuit Cloud Build Process ID:** `72dca434-3e15-4a2e-8366-1c1c1327f328`
-* **Cloud Native Module:** `v26.2.3_release(073a07a6)` / Plugin `26.3.0`
 
 ## Reverting to the Original App Setup
 
